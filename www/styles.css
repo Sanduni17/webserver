@@ -1,0 +1,118 @@
+
+
+.navbar {
+    background-color: #606069;
+    padding: 15px 10px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    list-style-type: none;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .navbar li {
+    margin: 0 15px;
+    list-style: none;
+  }
+  
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+  .navbar a:hover {
+    color: #2acaca; 
+    background-color: rgba(110, 88, 44, 0.2); 
+  }
+  
+  .active a {
+    color: #ffffff; 
+    font-weight: bold;
+    background-color: rgba(127, 124, 123, 0.2); 
+    border-bottom: 2px solid #2acaca;
+  }
+  
+  
+  .hero {
+    display: flex;
+    flex-wrap: wrap;  
+    justify-content: space-between;
+    background: linear-gradient(to right, #ffffff, #e6e6e6);
+    padding: 50px;
+  }
+  
+  .hero .container {
+    max-width: 800px;
+    max-height: 800px; 
+   
+  }
+  
+  
+  
+  h1.display-5 {
+    font-size: 32px;
+    margin-top: 0;
+  }
+  
+  h1.display-6 {
+    font-size: 24px;
+    color: #333;
+    margin-top: 20px;
+  }
+  
+  .fs-5 {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+    margin-top: 5px;
+  }
+  
+  .img-fluid {
+    max-width: 300px;
+    max-height: 160px;
+   
+    height: auto; 
+  }
+  
+  .media-section {
+    display: flex;
+    flex-direction: column;
+    align-items: left; 
+    margin-top: 30px;
+  }
+  
+  .media-section video,
+  .media-section audio {
+    display: block;
+    margin: 10px 0;
+    width: 80%; 
+    max-width: 600px; 
+  }
+  
+  .media-section h3 {
+    margin-top: 10px;
+    font-size: 20px;
+    color: #444;
+  }
+  
+  @media screen and (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      align-items: left; 
+      padding: 20px;
+    }
+  
+  
+    .hero .container {
+      max-width: 100%; 
+      text-align: left; 
+    }
+  
+    .media-section {
+      width: 100%;
+      text-align: left;
+    }
+  }

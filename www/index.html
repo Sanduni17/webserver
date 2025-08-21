@@ -1,0 +1,76 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="/styles.css">
+  <title>Sample Page</title>
+
+ 
+</head>
+
+<body>
+  <div>
+    <ul class="navbar">
+      <li class="active"><a href="./index.html">Home</a></li>
+      <li><a href="./doc.html">Docs</a></li>
+      <li><a href="./about.html">About</a></li>
+    </ul>
+  </div>
+  <section class="hero">
+    <div class="container pt-5">
+      <h1 class="display-5">C Web Server</h1>
+      <p>This is a web server created from scratch using C.</p>
+
+      
+      <h2 class="display-6">Features</h2>
+      <ul>
+        <li>Web server is running and gives the same page for all the client requests</li>
+       <li>Web server provides different (and correct) files for different client requests</li> 
+        <li>Handle multiple file types (such as HTML, CSS,PNG,mp3, mp4, etc).</li>
+        <li>Optimized workflow through dynamic memory allocations and Allocate memory for client socket and create a new thread to handle the client</li>
+        <li>Error handling.
+          <ul>
+            <li>HTTP 404 Not Found Error</li>
+            <li>HTTP 415 Unsupported Media Type Error</li>
+          </ul>
+        </li>    </ul>
+      <h2 class="display-6">Supported File Types</h2>
+      <h3>1. Text Content</h3>
+      <h3 class="fs-5" style="color: rgb(33, 105, 150);">Welcome to the C Web Server</h3>
+    
+      <h3>2. Images</h3>
+      
+      <img class="img-fluid" src="/images/c-logo.png" title="C Logo">
+      <img class="img-fluid" src="/images/c-logo.png" title="C Logo">
+      <img class="img-fluid" src="/images/c-logo.png" title="C Logo">
+
+    </div>
+    
+   
+    
+    <div class="media-section">
+    
+      <h3>3. Videos</h3>
+      <video controls>
+        <source src="/images/sample.mp4" type="video/mp4">
+      
+      </video>
+
+      <h3>4. Audio Clips</h3>
+      <audio controls>
+        <source src="/images/sample1.mp3" type="audio/mpeg">
+      
+      </audio>
+    </div>
+
+  </section>
+
+ 
+
+</html>

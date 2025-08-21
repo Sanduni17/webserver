@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Sample Page</title>
+</head>
+
+<body>
+  <div>
+    <ul class="navbar">
+        <li><a href="http://localhost:8080/index.html">Home</a></li>
+        <li class="active"><a href="http://localhost:8080/doc.html">Docs</a></li>
+        <li><a href="http://localhost:8080/about.html">About</a></li>
+        
+   
+    </ul>
+</div>
+ <h3>Header Inclusions</h3>
+<p>stdio.h for input/output operations like printing errors and messages . 
+stdlib.h provides functions like exit() and malloc() for dynamic memory allocation and program termination.
+ string.h Used for string manipulation functions like strcmp, strrchr, and snprintf.
+winsock2.h provides Windows-specific networking functions like socket, bind, listen, accept, etc.
+  windows.h includes necessary Windows system headers for managing sockets and other OS-level tasks.
+<h3>Constants and Definitions</h3> 
+  PORT The port number on which the server will listen for incoming connections.
+  BACKLOG for The maximum number of pending connections in the server’s queue .
+    BUF_SIZE for The size of the buffer used for reading and writing data between the server and clients<br>
+<h3>Initialize and Cleanup Winsock</h3>
+  WSAStartup initializes the Winsock library, which is required before using any socket functions on Windows.
+  WSACleanup Cleans up the Winsock library after the program finishes, releasing resources associated with Winsock.
+ <h3>Get MIME Type and Get Timestamp</h3>  Get MIME Typefunction determines the MIME type based on the file extension.
+Get Timestamp generates the current timestamp in YYYY-MM-DD HH:MM:SS format.
+  </p>
+
+<hr>
+
+  <h2> Serve File to Client</h2>
+ <p> The function serve_file serves a requested file to the client.
+  First, it tries to open the file (fopen), and if the file doesn't exist, it sends a 404 Not Found error page.
+  The get_mime_type function is called to determine the file's MIME type for correct content-type headers.
+  it also handles the case where the requested file has an unsupported file extension by sending an HTTP 415 error response to the client and then exiting the function.</p>
+The file is read in its entirety into memory (malloc for dynamic allocation), and then the file content is sent to the client in one go using send().
+    After sending the file, the buffer is freed, and the file is closed.</p>
+    <h2>Handle Client Request</h2>
+<p>This function handles an incoming client request.
+  It reads the client's request into the buffer using recv().
+  It extracts the HTTP method  and the requested file path from the request .
+  If the requested path is root, it serves the index.html file. For any other path, it constructs the full file path and serves the corresponding file from the www directory.
+  After serving the request, the client socket is closed to release resources.</p>
+  <h2>Main Function</h2>
+  <p>init_winsock() initializes the Winsock library.
+    A server socket is created using socket() to handle incoming client connections.
+    bind() binds the server socket to a specific IP address  and port.
+    listen() listens for incoming client connections, with a backlog queue of 10 connections.
+    The program enters a loop (while (1)) to continuously accept incoming client connections with accept().
+    Each incoming connection is handled by handle_client(), which serves the requested file.</p>
+ 
+</body>
+
+</html>
